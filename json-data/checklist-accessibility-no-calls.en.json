@@ -1,0 +1,397 @@
+{
+  "title": "Accessibility",
+  "checklist": [
+    {
+      "id": "code",
+      "title": "Code",
+      "items": [
+        {
+          "id": "code-1",
+          "text": "A single h1 at the start of each page"
+        },
+        {
+          "id": "code-2",
+          "text": "Correct heading order"
+        },
+        {
+          "id": "code-3",
+          "text": "Correctly coded list",
+          "note": "e.g. <ul> for the list and <li> for each item"
+        },
+        {
+          "id": "code-4",
+          "text": "Correctly coded table",
+          "note": "e.g. <th> for header cells and <td> for data cells"
+        },
+        {
+          "id": "code-5",
+          "text": "Avoid div, use article or section instead"
+        },
+        {
+          "id": "code-6",
+          "text": "Where a div cannot be avoided, use role and aria-level to turn it into a heading",
+          "note": "<div role=\"heading\" aria-level=\"1\">"
+        },
+        {
+          "id": "code-7",
+          "text": "The language and any language changes should be declared in the code",
+          "note": "e.g. with a lang attribute"
+        },
+        {
+          "id": "code-8",
+          "text": "The code should be validated"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html",
+        "https://validator.w3.org/nu/",
+        "https://jigsaw.w3.org/css-validator/"
+      ]
+    },
+    {
+      "id": "responsive-design-layout",
+      "title": "Responsive design and layout",
+      "items": [
+        {
+          "id": "responsive-design-layout-1",
+          "text": "Content adapts to the direction of the screen (portrait or landscape)"
+        },
+        {
+          "id": "responsive-design-layout-2",
+          "text": "Flexible layout that works when zoomed in or on small screens"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/orientation.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+      ]
+    },
+    {
+      "id": "visual-design",
+      "title": "Visual design",
+      "items": [
+        {
+          "id": "visual-design-1",
+          "text": "It should be possible to pause or turn off visual motion"
+        },
+        {
+          "id": "visual-design-2",
+          "text": "Avoid flashing lights"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+      ]
+    },
+    {
+      "id": "color",
+      "title": "Color",
+      "items": [
+        {
+          "id": "color-1",
+          "text": "Do not use color alone to convey information"
+        },
+        {
+          "id": "color-2",
+          "text": "Use sufficient contrast in graphics and text",
+          "note": "components and graphics: at least 3:1. Text: at least 4.5:1. 24 px or larger, or 14 pt bold (approx. 18.7 px): 3:1"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      ]
+    },
+    {
+      "id": "interactive",
+      "title": "Interactive",
+      "items": [
+        {
+          "id": "interactive-1",
+          "text": "Keyboard and screen readers should work across the whole page"
+        },
+        {
+          "id": "interactive-2",
+          "text": "Visible focus indicator"
+        },
+        {
+          "id": "interactive-3",
+          "text": "It should be possible to click instead of swipe, pinch or drag"
+        },
+        {
+          "id": "interactive-4",
+          "text": "The visible name should match the coded name",
+          "note": "<button aria-label=\"Hjälp mig använda funktionen\">Hjälp</button>"
+        },
+        {
+          "id": "interactive-5",
+          "text": "Buttons should have the same name across the whole site",
+          "note": "e.g. not \"Submit\" in one place and \"Send\" in another"
+        },
+        {
+          "id": "interactive-6",
+          "text": "Provide an alternative to motion control. There should be a button that does the same thing",
+          "note": "e.g. shaking the phone"
+        },
+        {
+          "id": "interactive-7",
+          "text": "Avoid context changes on focus or input",
+          "note": "e.g. a new application opens; a new browser window or tab opens; a form is submitted; focus moves automatically; a new page loads when the user selects an option in a drop-down list"
+        },
+        {
+          "id": "interactive-8",
+          "text": "Accessibility features should be easy to find"
+        },
+        {
+          "id": "interactive-9",
+          "text": "Do not place links too close to each other"
+        },
+        {
+          "id": "interactive-10",
+          "text": "Enlarge the clickable area by including an area around the linked content",
+          "note": "The minimum click target for an interactive element should be 24x24 pixels"
+        },
+        {
+          "id": "interactive-11",
+          "text": "Wrap the icon and text in one single link (<a> element)"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/on-focus.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "items": [
+        {
+          "id": "navigation-1",
+          "text": "Descriptive page titles"
+        },
+        {
+          "id": "navigation-2",
+          "text": "Offer different ways to navigate",
+          "note": "e.g. menu, search, table of contents, A–Z"
+        },
+        {
+          "id": "navigation-3",
+          "text": "Keyboard shortcuts should be possible to turn off or remap"
+        },
+        {
+          "id": "navigation-4",
+          "text": "It should be possible to adjust time limits"
+        },
+        {
+          "id": "navigation-5",
+          "text": "Ability to skip repeated content when using a keyboard or screen reader",
+          "note": "e.g. menus, headers, sidebars, footers"
+        },
+        {
+          "id": "navigation-6",
+          "text": "Clear links that describe where they lead"
+        },
+        {
+          "id": "navigation-7",
+          "text": "Navigation looks and behaves the same on all parts of the page"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html"
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Content",
+      "items": [
+        {
+          "id": "content-1",
+          "text": "Do not make content depend on color, shape, size, position or sound",
+          "note": "e.g. \"click the red button\""
+        },
+        {
+          "id": "content-2",
+          "text": "Content should be in an order that lets screen reader users understand it and navigate with the Tab key"
+        },
+        {
+          "id": "content-3",
+          "text": "Avoid moving things around using CSS alone"
+        },
+        {
+          "id": "content-4",
+          "text": "Clear error messages and show where the error is for the user"
+        },
+        {
+          "id": "content-5",
+          "text": "Give suggestions on how the error can be fixed"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html"
+      ]
+    },
+    {
+      "id": "correcting-user-mistakes",
+      "title": "Correcting user mistakes",
+      "items": [
+        {
+          "id": "correcting-user-mistakes-1",
+          "text": "Users should be able to undo clicks",
+          "note": "e.g. submitting a form"
+        },
+        {
+          "id": "correcting-user-mistakes-2",
+          "text": "Users should be able to undo, correct or confirm important transactions"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request.html"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Text",
+      "items": [
+        {
+          "id": "text-1",
+          "text": "User should be able to increase spacing between characters, lines, paragraphs and words"
+        },
+        {
+          "id": "text-2",
+          "text": "Text should be resizable"
+        },
+        {
+          "id": "text-3",
+          "text": "Avoid images of text"
+        },
+        {
+          "id": "text-4",
+          "text": "Use descriptive headings and labels"
+        },
+        {
+          "id": "text-5",
+          "text": "Use an easy-to-read typeface"
+        },
+        {
+          "id": "text-6",
+          "text": "Capitalize only the first word of headings and keep the rest lowercase"
+        },
+        {
+          "id": "text-7",
+          "text": "Align the body text to the left"
+        },
+        {
+          "id": "text-8",
+          "text": "Lines of text should adapt to the window size, and avoid horizontal scrollbars"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html"
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "items": [
+        {
+          "id": "forms-1",
+          "text": "Use <label> to connect to the correct input",
+          "note": "<label for=\"search\">Search the website</label> <input type=\"text\" id=\"search\" placeholder=\"Search\">"
+        },
+        {
+          "id": "forms-2",
+          "text": "Mark each form field's purpose with the autocomplete attribute so browsers and tools can read it"
+        },
+        {
+          "id": "forms-3",
+          "text": "Field labels and instructions should be easy to understand"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html",
+        "https://www.w3.org/WAI/WCAG21/Techniques/html/H44.html"
+      ]
+    },
+    {
+      "id": "films-and-audio",
+      "title": "Films and audio files",
+      "items": [
+        {
+          "id": "films-and-audio-1",
+          "text": "Transcription, text or audio description for videos and audio files"
+        },
+        {
+          "id": "films-and-audio-2",
+          "text": "Subtitles should be easy to turn on"
+        },
+        {
+          "id": "films-and-audio-3",
+          "text": "Possible to pause, turn off or lower the sound"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html"
+      ]
+    },
+    {
+      "id": "identification",
+      "title": "Identification",
+      "items": [
+        {
+          "id": "identification-1",
+          "text": "Offer more than one identification method when the method is based on biometrics"
+        }
+      ],
+      "links": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+      ]
+    },
+    {
+      "id": "other",
+      "title": "Other",
+      "items": [
+        {
+          "id": "other-1",
+          "text": "Accessible product documentation should be available",
+          "note": "EN 301 549, clause 12.1.2 (Accessible documentation)"
+        },
+        {
+          "id": "other-2",
+          "text": "Preserve accessibility when converting to other file formats",
+          "note": "EN 301 549, clause 5.4 (Preservation of accessibility information during conversion)"
+        }
+      ],
+      "links": [
+        "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+      ]
+    }
+  ]
+}
