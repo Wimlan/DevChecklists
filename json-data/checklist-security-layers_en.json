@@ -1,0 +1,453 @@
+{
+  "title": "Security",
+  "checklist": [
+    {
+      "id": "design-and-process",
+      "title": "Design and process",
+      "items": [
+        {
+          "id": "design-and-process-1",
+          "text": "Think about security before building a new feature, for example with a short threat model"
+        },
+        {
+          "id": "design-and-process-2",
+          "text": "Write security requirements next to the functional requirements"
+        },
+        {
+          "id": "design-and-process-3",
+          "text": "Think about how a feature could be abused, not only how it should be used"
+        },
+        {
+          "id": "design-and-process-4",
+          "text": "Test error cases and edge cases, not only the normal flow"
+        },
+        {
+          "id": "design-and-process-5",
+          "text": "Have the application security tested regularly, for example with a penetration test or an independent review"
+        },
+        {
+          "id": "design-and-process-6",
+          "text": "Have a plan for what to do when a security incident happens, and who to contact"
+        },
+        {
+          "id": "design-and-process-7",
+          "text": "Practice the incident plan, and update it after every exercise or real incident"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+        "https://owasp.org/www-project-application-security-verification-standard/"
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "items": [
+        {
+          "id": "frontend-1",
+          "text": "Encode output for the place it is shown (HTML, attribute, JavaScript or URL)",
+          "note": "e.g. htmlspecialchars($s, ENT_QUOTES) in PHP, html.escape(s) in Python, Encode.forHtml(s) from the OWASP Java Encoder, or textContent in JavaScript. Frameworks such as React, Angular and Vue escape by default"
+        },
+        {
+          "id": "frontend-2",
+          "text": "Avoid inserting raw HTML from users. If you must, clean it with a well-maintained sanitizing library",
+          "note": "Be careful with innerHTML, dangerouslySetInnerHTML, v-html and similar functions, as they skip the default escaping. e.g. DOMPurify.sanitize(html) in JavaScript"
+        },
+        {
+          "id": "frontend-3",
+          "text": "Set a Content-Security-Policy that limits where scripts can load from"
+        },
+        {
+          "id": "frontend-4",
+          "text": "Prevent clickjacking by limiting which sites may embed your pages",
+          "note": "e.g. Content-Security-Policy: frame-ancestors 'self'. X-Frame-Options is the older equivalent"
+        },
+        {
+          "id": "frontend-5",
+          "text": "Never put secrets or API keys in client-side code",
+          "note": "Anything the browser can load, a user can read"
+        },
+        {
+          "id": "frontend-6",
+          "text": "Never rely on client-side code for security decisions such as permissions or validation",
+          "note": "Client-side checks improve the user experience. The server must enforce the same rules"
+        },
+        {
+          "id": "frontend-7",
+          "text": "Protect state-changing requests with anti-CSRF tokens"
+        },
+        {
+          "id": "frontend-8",
+          "text": "Set the SameSite attribute on cookies as an extra layer against CSRF"
+        },
+        {
+          "id": "frontend-9",
+          "text": "Load third-party scripts only from trusted sources, and use Subresource Integrity for files loaded from a CDN"
+        },
+        {
+          "id": "frontend-10",
+          "text": "Do not redirect to URLs taken from user input unless they are checked against an allow list",
+          "note": "e.g. /login?next=https://evil.example should not send the user to another site"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "authentication-and-sessions",
+      "title": "Authentication and sessions",
+      "items": [
+        {
+          "id": "authentication-and-sessions-1",
+          "text": "Use a proven authentication library or identity provider instead of building your own login"
+        },
+        {
+          "id": "authentication-and-sessions-2",
+          "text": "Require multi-factor authentication for admin and other sensitive accounts"
+        },
+        {
+          "id": "authentication-and-sessions-3",
+          "text": "Slow down or temporarily lock accounts after repeated failed logins"
+        },
+        {
+          "id": "authentication-and-sessions-4",
+          "text": "Use the same generic message for wrong username and wrong password, and also in password reset and registration, so attackers cannot tell which accounts exist"
+        },
+        {
+          "id": "authentication-and-sessions-5",
+          "text": "Make password reset links single-use and short-lived"
+        },
+        {
+          "id": "authentication-and-sessions-6",
+          "text": "Create a new session ID after login"
+        },
+        {
+          "id": "authentication-and-sessions-7",
+          "text": "End sessions on the server at logout and after a timeout"
+        },
+        {
+          "id": "authentication-and-sessions-8",
+          "text": "Store session tokens in HttpOnly, Secure cookies rather than localStorage where possible"
+        },
+        {
+          "id": "authentication-and-sessions-9",
+          "text": "If you use JWTs, always verify the signature, algorithm, expiry, issuer and audience",
+          "note": "Never accept unsigned tokens (alg \"none\")"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend and API",
+      "items": [
+        {
+          "id": "backend-1",
+          "text": "Check permissions on the server for every request, not only in the user interface"
+        },
+        {
+          "id": "backend-2",
+          "text": "Deny by default. Access is allowed only when it is explicitly granted"
+        },
+        {
+          "id": "backend-3",
+          "text": "Check that the user owns or may access the specific record they request",
+          "note": "e.g. /orders/123 should only return the order if it belongs to the logged-in user"
+        },
+        {
+          "id": "backend-4",
+          "text": "Validate all input on the server, preferably with allow lists"
+        },
+        {
+          "id": "backend-5",
+          "text": "Rate limit APIs, including login and password reset endpoints"
+        },
+        {
+          "id": "backend-6",
+          "text": "Set maximum sizes for request bodies and pagination"
+        },
+        {
+          "id": "backend-7",
+          "text": "Catch errors and fail securely. Show users a generic message and keep details in the logs"
+        },
+        {
+          "id": "backend-8",
+          "text": "Do not run system commands with user input. If unavoidable, use safe APIs and never pass input through a shell"
+        },
+        {
+          "id": "backend-9",
+          "text": "Do not deserialize untrusted data with unsafe formats, and validate data against a schema",
+          "note": "Unsafe formats include native object serialization such as Java serialization, Python pickle and PHP unserialize. Prefer plain JSON with schema validation"
+        },
+        {
+          "id": "backend-10",
+          "text": "Configure CORS with an explicit list of allowed origins",
+          "note": "Do not reflect the Origin header back, and do not combine a wildcard with credentials"
+        },
+        {
+          "id": "backend-11",
+          "text": "When the server fetches a URL supplied by a user, validate it against an allow list to prevent SSRF",
+          "note": "e.g. block requests to localhost, private network ranges and cloud metadata endpoints"
+        },
+        {
+          "id": "backend-12",
+          "text": "Accept only the fields you expect from a request, and never bind request data directly to internal models",
+          "note": "This prevents mass assignment, e.g. a user setting their own isAdmin field"
+        },
+        {
+          "id": "backend-13",
+          "text": "Set a maximum size for uploads and allow only the file types you need"
+        },
+        {
+          "id": "backend-14",
+          "text": "Check the content of uploaded files, not only the name or extension"
+        },
+        {
+          "id": "backend-15",
+          "text": "Rename uploaded files and store them outside the web root or in separate storage, so they cannot be executed"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "database",
+      "title": "Database",
+      "items": [
+        {
+          "id": "database-1",
+          "text": "Use parameterized queries or prepared statements for all database access",
+          "note": "Never build SQL by joining user input into the query text"
+        },
+        {
+          "id": "database-2",
+          "text": "Give each application account only the permissions it needs, and no admin rights"
+        },
+        {
+          "id": "database-3",
+          "text": "Encrypt sensitive data at rest"
+        },
+        {
+          "id": "database-4",
+          "text": "Keep encryption keys separate from the data, in a key management service where possible"
+        },
+        {
+          "id": "database-5",
+          "text": "Encrypt connections between the application and the database",
+          "note": "e.g. sslmode=verify-full in a PostgreSQL connection string. Also check the server certificate, not only encrypt the traffic"
+        },
+        {
+          "id": "database-6",
+          "text": "Store passwords with a slow, salted hashing algorithm such as Argon2id or bcrypt",
+          "note": "Never store passwords in plain text. Fast general-purpose hashes such as MD5, SHA-1 and SHA-256 are not suitable for passwords"
+        },
+        {
+          "id": "database-7",
+          "text": "Collect and store only the data you actually need, and delete it when it is no longer required"
+        },
+        {
+          "id": "database-8",
+          "text": "Do not expose the database to the public internet. Allow access only from the application network"
+        },
+        {
+          "id": "database-9",
+          "text": "Back up data regularly and test that restores work"
+        },
+        {
+          "id": "database-10",
+          "text": "Encrypt backups and restrict who can access them"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure and configuration",
+      "items": [
+        {
+          "id": "infrastructure-1",
+          "text": "Use HTTPS for all traffic, including internal traffic where possible"
+        },
+        {
+          "id": "infrastructure-2",
+          "text": "Set security headers such as Strict-Transport-Security, X-Content-Type-Options and Referrer-Policy"
+        },
+        {
+          "id": "infrastructure-3",
+          "text": "Remove default accounts, sample pages and debug features before going to production"
+        },
+        {
+          "id": "infrastructure-4",
+          "text": "Turn off directory listings and detailed error pages in production"
+        },
+        {
+          "id": "infrastructure-5",
+          "text": "Enable only the ports, services and features that are needed"
+        },
+        {
+          "id": "infrastructure-6",
+          "text": "Store secrets in a secrets manager, never in source code or config files in the repository",
+          "note": "Environment variables are a weaker option: they can leak through logs, crash dumps and child processes. Tools such as gitleaks or GitHub secret scanning can detect secrets that were committed by mistake"
+        },
+        {
+          "id": "infrastructure-7",
+          "text": "Rotate secrets regularly, and immediately if they may have been exposed"
+        },
+        {
+          "id": "infrastructure-8",
+          "text": "Review configuration regularly, and use the same reviewed template for every environment"
+        },
+        {
+          "id": "infrastructure-9",
+          "text": "Patch operating systems and container base images regularly"
+        },
+        {
+          "id": "infrastructure-10",
+          "text": "Run services and containers as a non-root user with minimal privileges"
+        },
+        {
+          "id": "infrastructure-11",
+          "text": "Give cloud and service accounts only the permissions they need"
+        },
+        {
+          "id": "infrastructure-12",
+          "text": "Separate networks and use firewalls, so components can only reach what they need"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Network_Segmentation_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "build-and-dependencies",
+      "title": "Build and dependencies",
+      "items": [
+        {
+          "id": "build-and-dependencies-1",
+          "text": "Keep an up-to-date list of all libraries and their versions (an SBOM)"
+        },
+        {
+          "id": "build-and-dependencies-2",
+          "text": "Install dependencies only from trusted sources"
+        },
+        {
+          "id": "build-and-dependencies-3",
+          "text": "Commit the lock file, so every build uses the same versions"
+        },
+        {
+          "id": "build-and-dependencies-4",
+          "text": "Run automatic dependency scanning in the build pipeline"
+        },
+        {
+          "id": "build-and-dependencies-5",
+          "text": "Remove unused dependencies"
+        },
+        {
+          "id": "build-and-dependencies-6",
+          "text": "Update vulnerable components on a regular schedule, and quickly when a critical issue is announced",
+          "note": "This includes frontend libraries"
+        },
+        {
+          "id": "build-and-dependencies-7",
+          "text": "Limit who can change the build and deployment pipeline"
+        },
+        {
+          "id": "build-and-dependencies-8",
+          "text": "Protect the secrets used by the pipeline"
+        },
+        {
+          "id": "build-and-dependencies-9",
+          "text": "Review code before it is merged into the main branch"
+        },
+        {
+          "id": "build-and-dependencies-10",
+          "text": "Verify signatures or checksums for updates and downloaded packages"
+        },
+        {
+          "id": "build-and-dependencies-11",
+          "text": "Run static code analysis (SAST) in the build pipeline"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "logging-and-monitoring",
+      "title": "Logging and monitoring",
+      "items": [
+        {
+          "id": "logging-and-monitoring-1",
+          "text": "Log login failures, access control failures and input validation failures"
+        },
+        {
+          "id": "logging-and-monitoring-2",
+          "text": "Log successful logins and important actions, such as admin changes and permission changes"
+        },
+        {
+          "id": "logging-and-monitoring-3",
+          "text": "Never log passwords, tokens, session IDs or full card numbers"
+        },
+        {
+          "id": "logging-and-monitoring-4",
+          "text": "Avoid logging personal data, or mask it when it is needed"
+        },
+        {
+          "id": "logging-and-monitoring-5",
+          "text": "Include time, user and action in every log entry, so events can be traced"
+        },
+        {
+          "id": "logging-and-monitoring-6",
+          "text": "Prevent log injection by removing or encoding line breaks and control characters in user input before logging it"
+        },
+        {
+          "id": "logging-and-monitoring-7",
+          "text": "Store logs centrally and protect them from changes"
+        },
+        {
+          "id": "logging-and-monitoring-8",
+          "text": "Define how long logs are kept, and delete them after that time"
+        },
+        {
+          "id": "logging-and-monitoring-9",
+          "text": "Set up alerts for suspicious patterns, such as many failed logins in a short time"
+        }
+      ],
+      "links": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Application_Logging_Vocabulary_Cheat_Sheet.html"
+      ]
+    }
+  ]
+}
