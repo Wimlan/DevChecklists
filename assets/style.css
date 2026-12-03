@@ -243,6 +243,18 @@ input:focus-visible,
   overflow-wrap: anywhere;
 }
 
+.page-footer {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #f1e8e6;
+  color: #434343;
+}
+
+.page-footer h2 {
+  margin: 0;
+}
+
 .status-message {
   padding: 1rem;
   border-radius: 0.5rem;
